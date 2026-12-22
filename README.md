@@ -99,6 +99,8 @@ Or load one plugin for a single session: `claude --plugin-dir ./plugins/<plugin>
 
 CI ([.github/workflows/validate.yml](.github/workflows/validate.yml)) runs the same checks on every PR.
 
+Behavior evals for the SDD plugins (real agent runs, not in CI because they cost tokens): [evals/README.md](evals/README.md).
+
 ### Catalog site
 
 The site in `site/` is built from the plugins on every push to `main` and deployed to GitHub Pages
