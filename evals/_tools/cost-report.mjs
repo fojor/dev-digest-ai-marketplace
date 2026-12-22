@@ -89,8 +89,14 @@ const usd = (x) => `$${x.toFixed(3)}`;
 const k = (x) => (x >= 1000 ? `${(x / 1000).toFixed(1)}k` : String(Math.round(x)));
 const pct = (a, b) => (b ? `${(((a - b) / b) * 100).toFixed(0)}%` : "—");
 
-const all = files.map(series);
-const out = all.map((s) => ({ file: s.file, cases: Object.fromEntries(Object.entries(s.cases).map(([n, r]) => [n, summarize(r)])) }));
+// An input may also be a summary written earlier with --json (traces of kept runs are not needed again).
+const load = (file) => {
+  const d = JSON.parse(fs.readFileSync(file, "utf8"));
+  if (Array.isArray(d)) return { ...d[0], file };
+  const s = series(file);
+  return { file, cases: Object.fromEntries(Object.entries(s.cases).map(([n, r]) => [n, summarize(r)])) };
+};
+const out = files.map(load);
 
 for (const s of out) {
   console.log(`\n## ${s.file}\n`);
