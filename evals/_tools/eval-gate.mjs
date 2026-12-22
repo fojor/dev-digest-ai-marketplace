@@ -145,7 +145,12 @@ export function detectGated(cmd, startCwd) {
 
 // ---------- gate ----------
 
-const list = (xs, n = 8) => xs.slice(0, n).map((f) => `  - ${f}`).join('\n') + (xs.length > n ? `\n  - … and ${xs.length - n} more` : '');
+/** Plugin files first (they are what changes behavior), then evals/; at most `n` lines. */
+export const listFiles = (xs, n = 8) => {
+  const sorted = [...xs].sort((a, b) => Number(!a.startsWith('plugins/')) - Number(!b.startsWith('plugins/')) || a.localeCompare(b));
+  return sorted.slice(0, n).map((f) => `  - ${f}`).join('\n') + (xs.length > n ? `\n  - … and ${xs.length - n} more` : '');
+};
+const list = listFiles;
 
 /** Decide for a gated action: { allow: true } or { allow: false, reason }. Deps are injectable for tests. */
 export function evaluateGate({ kind, cwd }, deps = {}) {

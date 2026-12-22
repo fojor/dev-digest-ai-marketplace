@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { splitShell, detectGated, evaluateGate, hookDecision } from '../eval-gate.mjs';
+import { splitShell, detectGated, evaluateGate, hookDecision, listFiles } from '../eval-gate.mjs';
 import { behaviorState, verdictPath } from '../gate-lib.mjs';
 import { makeRepo, write, commitAll, rm, GIT_ENV } from './helpers.mjs';
 
@@ -185,4 +185,9 @@ test('hook process: deny without verdict, allow after a PASS verdict, EVAL_GATE=
     commitAll(repo);
     assert.equal(JSON.parse(runHook(input).stdout).hookSpecificOutput.permissionDecision, 'deny', 'agent change needs a new verdict');
   } finally { rm(repo); }
+});
+
+test('listFiles: plugin files before evals/, capped', () => {
+  const out = listFiles(['evals/a', 'evals/b', 'plugins/x/agents/z.md', 'evals/c'], 2).split('\n');
+  assert.deepEqual(out, ['  - plugins/x/agents/z.md', '  - evals/a', '  - … and 2 more']);
 });
