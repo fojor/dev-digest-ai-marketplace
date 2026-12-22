@@ -1,0 +1,49 @@
+---
+import { TYPE_LABEL, withBase, type Item } from "../lib/catalog.ts";
+import Badges from "./Badges.astro";
+import CopyButton from "./CopyButton.astro";
+
+interface Props {
+  item: Item;
+  /** Tags become filter buttons on the catalog page; elsewhere they are plain labels. */
+  interactiveTags?: boolean;
+}
+const { item, interactiveTags = false } = Astro.props;
+const install = item.install[item.install.length - 1];
+const copyTitle =
+  item.type === "plugin"
+    ? `Installs the ${item.plugin} plugin`
+    : `Installs the ${item.plugin} plugin, which contains this ${item.type}`;
+---
+
+<li class="card" data-id={item.id}>
+  <div class="card-head">
+    <span class={`type type-${item.type}`}>{TYPE_LABEL[item.type]}</span>
+    <h3><a class="card-name" href={withBase(item.url)} data-text={item.name}>{item.name}</a></h3>
+    <span class="meta">
+      {item.type !== "plugin" && <>{item.plugin}</>}
+      {item.version && <>{item.type !== "plugin" && " · "}v{item.version}</>}
+    </span>
+  </div>
+  <p class="card-desc" data-text={item.description}>{item.description}</p>
+  <div class="card-foot">
+    {item.tags.length > 0 && (
+      <ul class="tags" aria-label="Tags">
+        {item.tags.slice(0, 3).map((t) => (
+          <li>
+            {interactiveTags ? (
+              <button type="button" class="tag" data-tag={t} title={`Filter by tag ${t}`}>#{t}</button>
+            ) : (
+              <span class="tag">#{t}</span>
+            )}
+          </li>
+        ))}
+      </ul>
+    )}
+    <Badges item={item} />
+  </div>
+  <div class="card-actions">
+    <CopyButton text={install} label="Copy install command" title={copyTitle} />
+    <a href={item.sourceUrl}>View source ↗</a>
+  </div>
+</li>

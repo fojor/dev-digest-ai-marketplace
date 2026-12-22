@@ -1,0 +1,14 @@
+---
+import Base from "../layouts/Base.astro";
+import { withBase } from "../lib/catalog.ts";
+---
+
+<Base title="Page not found">
+  <h1>Page not found</h1>
+  <p>This page does not exist. Search the catalog instead:</p>
+  <form class="search" role="search" action={withBase("/")} method="get">
+    <label for="q" class="sr-only">Search plugins, skills, agents and commands</label>
+    <input id="q" name="q" type="search" placeholder="Search by keywords" />
+  </form>
+  <p><a href={withBase("/")}>Back to the catalog</a></p>
+</Base>

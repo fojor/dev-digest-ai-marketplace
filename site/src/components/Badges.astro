@@ -1,0 +1,16 @@
+---
+import { BADGE_INFO, earnedBadges, type Item } from "../lib/catalog.ts";
+
+interface Props {
+  item: Item;
+}
+const earned = earnedBadges(Astro.props.item);
+---
+
+{earned.length > 0 && (
+  <ul class="badges" aria-label="Quality badges">
+    {earned.map((b) => (
+      <li class="badge" title={BADGE_INFO[b].tip}>✓ {BADGE_INFO[b].label}</li>
+    ))}
+  </ul>
+)}

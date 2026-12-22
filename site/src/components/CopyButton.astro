@@ -1,0 +1,31 @@
+---
+interface Props {
+  text: string;
+  label?: string;
+  title?: string;
+}
+const { text, label = "Copy", title } = Astro.props;
+---
+
+<button type="button" class="btn copy-btn needs-js" data-copy={text} title={title} aria-label={title ? `${label}: ${title}` : undefined}>
+  <span class="copy-label">{label}</span>
+</button>
+
+<script>
+  // One delegated handler for every copy button on the page.
+  document.addEventListener("click", async (event) => {
+    const button = (event.target as Element | null)?.closest<HTMLButtonElement>(".copy-btn");
+    if (!button) return;
+    const label = button.querySelector<HTMLElement>(".copy-label");
+    if (!label) return;
+    try {
+      await navigator.clipboard.writeText(button.dataset.copy ?? "");
+    } catch {
+      return;
+    }
+    const original = button.dataset.label ?? label.textContent ?? "";
+    button.dataset.label = original;
+    label.textContent = "Copied";
+    window.setTimeout(() => (label.textContent = original), 2000);
+  });
+</script>

@@ -1,0 +1,47 @@
+---
+import "../styles/global.css";
+import { catalog, repo, withBase } from "../lib/catalog.ts";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title, description } = Astro.props;
+const siteName = `${catalog.marketplace.name} marketplace`;
+const fullTitle = title ? `${title} · ${siteName}` : `${siteName}: Claude Code plugins, skills and agents`;
+const metaDescription = description ?? `Search the plugins, skills, agents and commands of the ${catalog.marketplace.name} Claude Code marketplace.`;
+---
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={metaDescription} />
+    <link rel="icon" href={withBase("/favicon.svg")} type="image/svg+xml" />
+    <script is:inline>document.documentElement.classList.replace("no-js", "js");</script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="inner">
+        <a class="brand" href={withBase("/")}>{catalog.marketplace.name}</a>
+        <span class="tagline">Claude Code plugin marketplace</span>
+        <nav aria-label="Site"><a href={`https://github.com/${repo}`}>GitHub</a></nav>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="inner">
+        Built from <a href={`https://github.com/${repo}`}>{repo}</a>
+        {catalog.commit && (
+          <>
+            {" "}at <a href={`https://github.com/${repo}/commit/${catalog.commit}`}><code>{catalog.commit.slice(0, 7)}</code></a>
+          </>
+        )}.
+      </div>
+    </footer>
+  </body>
+</html>

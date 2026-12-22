@@ -1,0 +1,23 @@
+---
+import { teamInstallUrl, type Item } from "../lib/catalog.ts";
+import CopyButton from "./CopyButton.astro";
+
+interface Props {
+  item: Item;
+}
+const { item } = Astro.props;
+---
+
+<section class="install" aria-labelledby="install-heading">
+  <h2 id="install-heading">Install</h2>
+  {item.type !== "plugin" && (
+    <p class="note">This {item.type} comes with the <strong>{item.plugin}</strong> plugin.</p>
+  )}
+  {item.install.map((cmd) => (
+    <div class="cmd">
+      <code>{cmd}</code>
+      <CopyButton text={cmd} label="Copy" title={`Copy: ${cmd}`} />
+    </div>
+  ))}
+  <p class="note">Installing for a whole team repository? See <a href={teamInstallUrl}>the README</a>.</p>
+</section>
