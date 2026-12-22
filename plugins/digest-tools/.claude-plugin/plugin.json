@@ -1,0 +1,14 @@
+{
+  "name": "digest-tools",
+  "version": "0.1.0",
+  "description": "Skills for producing short developer digests of recent repository changes",
+  "author": {
+    "name": "Dev Digest"
+  },
+  "repository": "https://github.com/fojor/dev-digest-ai-marketplace",
+  "keywords": [
+    "digest",
+    "git",
+    "changelog"
+  ]
+}

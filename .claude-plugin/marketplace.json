@@ -1,0 +1,21 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "dev-digest",
+  "description": "Dev Digest AI plugins for Claude Code",
+  "owner": {
+    "name": "Dev Digest"
+  },
+  "metadata": {
+    "description": "Dev Digest AI plugins for Claude Code",
+    "pluginRoot": "./plugins"
+  },
+  "plugins": [
+    {
+      "name": "digest-tools",
+      "source": "./plugins/digest-tools",
+      "description": "Skills for producing short developer digests of recent repository changes",
+      "category": "productivity",
+      "tags": ["digest", "git", "changelog"]
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+# Dev Digest AI marketplace
+
+A [Claude Code plugin marketplace](https://code.claude.com/docs/en/plugins/create-marketplace) named **`dev-digest`**.
+
+## Plugins
+
+| Plugin | What it does |
+| --- | --- |
+| [`digest-tools`](plugins/digest-tools) | Skills for short developer digests of recent repository changes |
+
+## Install
+
+```bash
+claude plugin marketplace add fojor/dev-digest-ai-marketplace
+claude plugin install digest-tools@dev-digest
+```
+
+Inside a session the same works with `/plugin marketplace add …` and `/plugin install …`.
+To pin a branch or tag: `claude plugin marketplace add fojor/dev-digest-ai-marketplace#v1.0.0`.
+
+### For a whole team repository
+
+Run once in the team repository and commit `.claude/settings.json`:
+
+```bash
+claude plugin marketplace add fojor/dev-digest-ai-marketplace --scope project
+```
+
+Then add `"enabledPlugins": { "digest-tools@dev-digest": true }` to the same file.
+`enabledPlugins` does not install anything: each contributor still runs
+`claude plugin install digest-tools@dev-digest --scope project` once, after trusting the folder.
+
+### Private repository access
+
+Claude Code has no token of its own and runs git non-interactively. Use either:
+
+- SSH with the key loaded in `ssh-agent`, or
+- HTTPS through a credential helper: `gh auth login && gh auth setup-git`
+  (set `CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1` if you have no SSH key).
+
+Never put a token in the marketplace URL: it ends up in plain text in `settings.json`.
+
+## Updates
+
+Auto-update is **off** by default for third-party marketplaces. Turn it on in `/plugin` → Marketplaces → `dev-digest`, or update by hand:
+
+```bash
+claude plugin marketplace update dev-digest
+claude plugin update digest-tools@dev-digest
+```
+
+If an update does not show up, remove `~/.claude/plugins/cache/dev-digest` and install again.
+
+## Contributing
+
+### Layout
+
+```
+.claude-plugin/marketplace.json      catalog (the only required file)
+plugins/<plugin>/
+  .claude-plugin/plugin.json         manifest; nothing else goes in .claude-plugin/
+  skills/<skill>/SKILL.md
+  agents/  commands/  hooks/hooks.json  .mcp.json  scripts/
+```
+
+### Rules
+
+- **Names are permanent.** Plugin and marketplace names are kebab-case and never renamed (use `displayName`, or a `renames` map if unavoidable). No `claude-`, `anthropic-` or `cc-plugin-` prefixes.
+- **Entry name = manifest name.** The `name` in `marketplace.json` must match `plugin.json`.
+- **Versioning: semver in `plugin.json` only.** Every PR that changes a plugin bumps its `version` (CI enforces it; see [Releases](#releases-and-rollbacks)). Never also set `version` in `marketplace.json` (`plugin.json` silently wins).
+- **Stay inside the plugin directory.** Installed plugins are copied to a cache, so `../` paths break. Use `${CLAUDE_PLUGIN_ROOT}` for bundled files and `${CLAUDE_PLUGIN_DATA}` for state that must survive updates.
+- **Hooks scripts:** commit as executable (`git update-index --chmod=+x path`), quote `"${CLAUDE_PLUGIN_ROOT}"`, prefer Node or Python over Bash for Windows users. Put them in `scripts/`, not a top-level `bin/`.
+- **No secrets, no Git LFS.** Secrets go through `userConfig` with `sensitive: true` and `${user_config.KEY}`.
+- **Skill descriptions decide triggering:** say what the skill does *and when to use it*, with concrete phrases (max 1024 characters).
+
+### Check before a PR
+
+```bash
+claude plugin validate . --strict
+claude plugin validate plugins/<plugin> --strict
+node scripts/check-frontmatter.mjs plugins
+```
+
+`validate` does not catch a wrong `source` path; test a real install:
+
+```bash
+claude plugin marketplace add ./
+claude plugin install <plugin>@dev-digest
+```
+
+Or load one plugin for a single session: `claude --plugin-dir ./plugins/<plugin>`.
+
+CI ([.github/workflows/validate.yml](.github/workflows/validate.yml)) runs the same checks on every PR.
+
+## Releases and rollbacks
+
+Users install plugins from the `main` branch, not from tags, and Claude Code updates a
+user's cached copy only when the plugin's `version` changes. So:
+
+- **Merging to `main` is the release.** A PR that changes `plugins/<name>/` without a higher
+  version fails CI (`scripts/check-version-bump.mjs`): otherwise existing users keep the old
+  copy while new installs get new files under the same number.
+- **Tags are created by CI** after the merge ([tag-releases.yml](.github/workflows/tag-releases.yml)):
+  `<plugin>--v<version>`, the format Claude Code resolves plugin dependency ranges against.
+  They mark what each release contained, which is what rollbacks restore.
+
+### Release a plugin
+
+On your feature branch, after the plugin changes are committed:
+
+```bash
+node scripts/release.mjs digest-tools patch --dry-run   # preview version and changelog
+node scripts/release.mjs digest-tools patch --push      # or minor, major, x.y.z
+```
+
+It bumps `version` in `plugin.json`, adds a section to `plugins/<name>/CHANGELOG.md` from the
+commits since the last tag, runs the validators and commits. Open a PR; merging it releases.
+
+### Roll back a plugin
+
+```bash
+node scripts/rollback.mjs digest-tools 0.1.0 --dry-run  # shows the commits being undone
+node scripts/rollback.mjs digest-tools 0.1.0 --push
+```
+
+It creates branch `rollback/<plugin>-v<good>` from the latest `main`, restores the plugin
+directory exactly as it was at tag `<plugin>--v<good>`, and gives it a **new higher patch
+version** (e.g. 0.1.1 is bad → rollback ships as 0.1.2 with 0.1.0's files). Rolling forward
+is deliberate: users already on the bad version are only moved by a version they have not
+seen, and history needs no force-push or tag deletion. Merge the PR to ship it.
+
+Users with auto-update off still have to run `claude plugin update <plugin>@dev-digest`.
+Tell them in the release channel when a rollback fixes something serious.
+
+To pull a plugin entirely, remove its entry from `marketplace.json` (add it to `renames`
+with `null`) in a PR.
