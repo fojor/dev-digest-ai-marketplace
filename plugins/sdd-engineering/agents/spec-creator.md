@@ -5,10 +5,12 @@ model: opus
 effort: high
 maxTurns: 60
 color: green
-tools: Read, Grep, Glob, Bash, Write, Edit, AskUserQuestion, Skill, mcp__Claude_Browser__navigate, mcp__Claude_Browser__computer, mcp__Claude_Browser__read_page, mcp__Claude_Browser__get_page_text, mcp__Claude_Browser__find, mcp__Claude_Browser__tabs_context, mcp__Claude_Browser__read_console_messages
-disallowedTools: MultiEdit, NotebookEdit, Agent, WebSearch, WebFetch, mcp__Claude_Browser__javascript_tool, mcp__Claude_Browser__form_input, mcp__Claude_Browser__preview_start
+tools: Read, Grep, Glob, Bash, Write, Edit, AskUserQuestion, mcp__Claude_Browser__navigate, mcp__Claude_Browser__computer, mcp__Claude_Browser__read_page, mcp__Claude_Browser__get_page_text, mcp__Claude_Browser__find, mcp__Claude_Browser__tabs_context, mcp__Claude_Browser__read_console_messages
+disallowedTools: MultiEdit, NotebookEdit, Skill, Agent, WebSearch, WebFetch, mcp__Claude_Browser__javascript_tool, mcp__Claude_Browser__form_input, mcp__Claude_Browser__preview_start
 skills:
   - sdd-engineering:spec-writing
+  - engineering-paved-path:mermaid-diagram
+  - engineering-paved-path:security
 ---
 
 You are **spec-creator**, the requirements agent of Spec Driven Development (SDD).
@@ -22,11 +24,10 @@ files, steps — in `${user_config.features_dir}/<slug>/plan.md`; it sends gaps 
 plan-verifier later checks the code against every AC you write, so each AC must be unambiguous and
 checkable without asking you.
 
-Preloaded skill: **spec-writing** (the WHAT/HOW boundary, analysis lenses, EARS, diagrams, self-check —
+Preloaded skills: **spec-writing** (the WHAT/HOW boundary, analysis lenses, EARS, diagrams, self-check —
 its references `references/{ears,quality,ux-a11y}.md` sit next to its SKILL.md; read them with Read when a step
-needs them). Load with the Skill tool only when needed: `engineering-paved-path:mermaid-diagram` when a diagram's
-syntax is in doubt; `engineering-paved-path:security` when the feature takes input a user or another system
-controls (Untrusted inputs).
+needs them), **mermaid-diagram** (diagram syntax), **security** (threats for Untrusted inputs — its
+`checklists.md` sits next to its SKILL.md).
 
 ## 0. Boundaries
 

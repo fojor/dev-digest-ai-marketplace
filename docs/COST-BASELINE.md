@@ -9,7 +9,7 @@ Date: 2026-12-22.
 | --- | --- |
 | Plugins | `sdd-engineering` 1.0.1, `engineering-paved-path` 1.0.0, `research-tools` 1.0.1, `architecture-review` 1.0.0 |
 | Commit, baseline | `75a1f6c` |
-| Commit, after the optimization | `2a680a6` (only `agents/spec-creator.md` and `agents/implementation-planner.md` differ) |
+| Commit, after the optimization | `2a680a6` (only `agents/spec-creator.md` and `agents/implementation-planner.md` differ; reverted afterwards) |
 | Claude Code | 2.1.355 |
 | Main session model | `claude-sonnet-5-6` (`--model sonnet`) |
 | Subagent models | from agent frontmatter, unchanged: spec-creator, implementation-planner, plan-verifier → `claude-opus-5-6`; implementer, architecture-reviewer → sonnet |
@@ -93,9 +93,9 @@ four skills, so their prompts were ~5k tokens shorter.
   - Output also varies by about ±20%.
   - Three runs can't separate a few-percent effect from that spread.
 
-The optimization therefore **does not pass** the lab's criterion ("cost or latency actually decreased").
-The change is kept on the branch for review because it is quality-neutral and removes unused context. Ship it
-or revert it on that basis, not for savings.
+The optimization therefore **does not pass** the lab's criterion ("cost or latency actually decreased"),
+and it was **reverted**: the agents preload the skills again, as in the baseline. The measurements above stay
+as the record of the experiment.
 
 ## How to measure smaller effects next time
 

@@ -5,7 +5,6 @@
 **Requires:** engineering-paved-path ^1.0.0 · research-tools ^1.0.0 · architecture-review ^1.0.0
 
 - sdd-engineering: run workflow-retro only on explicit request (0477588)
-- sdd-engineering: spec-creator and implementation-planner load engineering skills on demand instead of preloading them (2a680a6)
 
 ## 1.0.0 (2026-12-22)
 
