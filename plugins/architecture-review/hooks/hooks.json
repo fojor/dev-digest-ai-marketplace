@@ -1,0 +1,17 @@
+{
+  "description": "Read-only Bash for the architecture-reviewer subagent: read-only commands and architecture gates only. Other agents and the main session are not affected.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/readonly-bash.mjs\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

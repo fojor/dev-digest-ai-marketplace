@@ -15,7 +15,60 @@
       "source": "./plugins/digest-tools",
       "description": "Skills for producing short developer digests of recent repository changes",
       "category": "productivity",
-      "tags": ["digest", "git", "changelog"]
+      "tags": [
+        "digest",
+        "git",
+        "changelog"
+      ]
+    },
+    {
+      "name": "engineering-paved-path",
+      "source": "./plugins/engineering-paved-path",
+      "description": "Shared engineering skills: React, Next.js, Fastify, Drizzle, PostgreSQL, onion and frontend architecture, testing, TypeScript, Zod, security and Mermaid diagrams",
+      "category": "development",
+      "tags": [
+        "react",
+        "nextjs",
+        "fastify",
+        "architecture",
+        "testing",
+        "security"
+      ]
+    },
+    {
+      "name": "research-tools",
+      "source": "./plugins/research-tools",
+      "description": "Read-only researcher agent that answers one concrete question from the repository or external sources, with cited evidence",
+      "category": "productivity",
+      "tags": [
+        "research",
+        "agent",
+        "read-only"
+      ]
+    },
+    {
+      "name": "architecture-review",
+      "source": "./plugins/architecture-review",
+      "description": "Read-only architecture-reviewer agent that checks a branch diff against layering and import rules",
+      "category": "development",
+      "tags": [
+        "architecture",
+        "review",
+        "agent"
+      ]
+    },
+    {
+      "name": "sdd-engineering",
+      "source": "./plugins/sdd-engineering",
+      "description": "Spec Driven Development workflow: spec-creator, implementation-planner, implementer and plan-verifier agents, /run-plan and /workflow-retro",
+      "category": "development",
+      "tags": [
+        "sdd",
+        "spec",
+        "planning",
+        "agents",
+        "workflow"
+      ]
     }
   ]
 }

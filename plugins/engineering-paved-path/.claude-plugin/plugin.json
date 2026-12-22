@@ -1,0 +1,10 @@
+{
+  "name": "engineering-paved-path",
+  "version": "1.0.0",
+  "description": "Reusable engineering skills for a TypeScript web stack: React, Next.js, Fastify, Drizzle/Postgres, Onion and frontend architecture, testing, TypeScript, Zod, security and Mermaid diagrams",
+  "author": {
+    "name": "Dev Digest"
+  },
+  "repository": "https://github.com/fojor/dev-digest-ai-marketplace",
+  "keywords": ["react", "nextjs", "fastify", "architecture", "testing", "security", "typescript"]
+}

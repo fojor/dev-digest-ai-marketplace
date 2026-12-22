@@ -1,0 +1,13 @@
+{
+  "name": "architecture-review",
+  "version": "1.0.0",
+  "description": "Read-only architecture-reviewer agent that runs the project's architecture gates and reviews a diff against onion and frontend layering rules",
+  "author": {
+    "name": "Dev Digest"
+  },
+  "repository": "https://github.com/fojor/dev-digest-ai-marketplace",
+  "keywords": ["architecture", "code-review", "onion-architecture", "layering", "agent"],
+  "dependencies": [
+    { "name": "engineering-paved-path", "version": "^1.0.0" }
+  ]
+}
