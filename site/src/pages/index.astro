@@ -1,0 +1,99 @@
+---
+import Base from "../layouts/Base.astro";
+import Card from "../components/Card.astro";
+import { items, repo, withBase, TYPE_LABEL, BADGE_INFO, BADGE_ORDER, earnedBadges } from "../lib/catalog.ts";
+import { TYPE_ORDER } from "../lib/search.ts";
+import { suggestUrl } from "../lib/filters.ts";
+
+const TOP_TAGS = 10;
+
+function countBy(values: string[]): [string, number][] {
+  const map = new Map<string, number>();
+  for (const v of values) map.set(v, (map.get(v) ?? 0) + 1);
+  return [...map.entries()];
+}
+
+const byName = (a: [string, number], b: [string, number]) => (a[0] < b[0] ? -1 : 1);
+const typeValues = countBy(items.map((i) => i.type)).sort((a, b) => TYPE_ORDER.indexOf(a[0] as any) - TYPE_ORDER.indexOf(b[0] as any));
+const pluginValues = countBy(items.map((i) => i.plugin)).sort(byName);
+const categoryValues = countBy(items.map((i) => i.category).filter(Boolean)).sort(byName);
+const tagValues = countBy(items.flatMap((i) => i.tags)).sort((a, b) => b[1] - a[1] || byName(a, b));
+const qualityValues = countBy(items.flatMap((i) => earnedBadges(i))).sort(
+  (a, b) => BADGE_ORDER.indexOf(a[0] as any) - BADGE_ORDER.indexOf(b[0] as any),
+);
+
+const facets = [
+  { key: "type", legend: "Type", values: typeValues, label: (v: string) => TYPE_LABEL[v as keyof typeof TYPE_LABEL] },
+  { key: "plugin", legend: "Plugin", values: pluginValues, label: (v: string) => v },
+  { key: "category", legend: "Category", values: categoryValues, label: (v: string) => v },
+  { key: "tag", legend: "Tag", values: tagValues, label: (v: string) => `#${v}` },
+  { key: "quality", legend: "Quality", values: qualityValues, label: (v: string) => BADGE_INFO[v].label },
+].filter((f) => f.values.length >= 2);
+---
+
+<Base>
+  <div id="catalog" data-base={withBase("/")} data-repo={repo}>
+    <form class="search needs-js" role="search" onsubmit="return false">
+      <label for="q" class="sr-only">Search plugins, skills, agents and commands</label>
+      <input id="q" name="q" type="search" autocomplete="off" spellcheck="false"
+        placeholder="Search by keywords, e.g. summarize git commits" />
+    </form>
+
+    <div class="catalog">
+      <div>
+        <button type="button" class="btn filters-toggle needs-js" aria-expanded="false" aria-controls="filters">Filters</button>
+        <div id="filters" class="filters needs-js">
+          {facets.map((f) => {
+            const visible = f.key === "tag" ? f.values.slice(0, TOP_TAGS) : f.values;
+            const rest = f.key === "tag" ? f.values.slice(TOP_TAGS) : [];
+            const option = ([value, count]: [string, number]) => (
+              <label>
+                <input type="checkbox" data-facet={f.key} value={value} />
+                <span>{f.label(value)}</span>
+                <span class="count" data-count-for={`${f.key}:${value}`}>{count}</span>
+              </label>
+            );
+            return (
+              <fieldset>
+                <legend>{f.legend}</legend>
+                {visible.map(option)}
+                {rest.length > 0 && (
+                  <details>
+                    <summary>Show all ({rest.length} more)</summary>
+                    {rest.map(option)}
+                  </details>
+                )}
+              </fieldset>
+            );
+          })}
+          <button type="button" id="clear" class="btn-link">Clear all</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="results-head">
+          <p id="count" aria-live="polite" role="status">{items.length} artifacts</p>
+        </div>
+
+        <div id="no-results" class="no-results" hidden>
+          <h2 id="no-results-title">No artifacts match.</h2>
+          <p>Tell us what you need: opening the request needs a GitHub account.</p>
+          <a id="suggest-button" class="btn-primary" href={suggestUrl(repo, "", [])}>Suggest an artifact</a>
+        </div>
+
+        <ul id="results" class="cards">
+          {items.map((item) => <Card item={item} interactiveTags />)}
+        </ul>
+
+        <p id="suggest-more" class="suggest-more">
+          Can't find it? <a id="suggest-link" href={suggestUrl(repo, "", [])}>Suggest an artifact</a> (needs a GitHub account).
+        </p>
+      </div>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import { initCatalog } from "../scripts/catalog.ts";
+  initCatalog();
+</script>

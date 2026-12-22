@@ -1,0 +1,31 @@
+name: Artifact request
+description: Ask for a plugin, skill, agent or command that the marketplace does not have yet.
+title: "Artifact request: "
+labels: ["artifact-request"]
+body:
+  - type: input
+    id: query
+    attributes:
+      label: What did you search for?
+      description: Filled in from the catalog search when you come from the site.
+  - type: dropdown
+    id: type
+    attributes:
+      label: What kind of artifact?
+      options:
+        - skill
+        - agent
+        - command
+        - plugin
+        - not sure
+  - type: textarea
+    id: need
+    attributes:
+      label: What should it do, and when would you use it?
+    validations:
+      required: true
+  - type: textarea
+    id: examples
+    attributes:
+      label: Example prompts or situations
+      placeholder: '"Summarize what changed in the payments service this sprint"'

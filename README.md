@@ -2,6 +2,8 @@
 
 A [Claude Code plugin marketplace](https://code.claude.com/docs/en/plugins/create-marketplace) named **`dev-digest`**.
 
+**Browse and search the catalog:** https://fojor.github.io/dev-digest-ai-marketplace/
+
 ## Plugins
 
 | Plugin | What it does |
@@ -91,6 +93,19 @@ claude plugin install <plugin>@dev-digest
 Or load one plugin for a single session: `claude --plugin-dir ./plugins/<plugin>`.
 
 CI ([.github/workflows/validate.yml](.github/workflows/validate.yml)) runs the same checks on every PR.
+
+### Catalog site
+
+The site in `site/` is built from the plugins on every push to `main` and deployed to GitHub Pages
+([spec](docs/specs/catalog-site.md)). To preview it locally:
+
+```bash
+npm ci --prefix site
+npm run dev --prefix site
+```
+
+`npm run dev` builds the catalog first (`scripts/build-catalog.mjs`) and serves the site at
+http://localhost:4321/dev-digest-ai-marketplace/. Run `npm test --prefix site` for the unit tests.
 
 ## Releases and rollbacks
 

@@ -1,0 +1,12 @@
+---
+import ArtifactPage from "../../../components/ArtifactPage.astro";
+import { items, type Item } from "../../../lib/catalog.ts";
+
+export function getStaticPaths() {
+  return items.filter((i) => i.type === "plugin").map((item) => ({ params: { plugin: item.name }, props: { item } }));
+}
+
+const { item } = Astro.props as { item: Item };
+---
+
+<ArtifactPage item={item} />

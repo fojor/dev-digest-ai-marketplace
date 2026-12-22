@@ -1,0 +1,75 @@
+name: Deploy catalog site
+
+# Rebuilds and redeploys the whole GitHub Pages site on every push to main (docs/specs/catalog-site.md §10.4).
+# A main that fails validation is never deployed.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      ASTRO_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0 # full history for the "last updated" dates
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      - name: Install Claude Code
+        run: |
+          for i in 1 2 3; do
+            npm install -g @anthropic-ai/claude-code && break
+            echo "Install failed, retrying ($i)"; sleep 10
+          done
+          claude --version
+
+      - name: Validate marketplace and plugins
+        run: |
+          claude plugin validate . --strict
+          for dir in plugins/*/; do
+            claude plugin validate "$dir" --strict
+          done
+          node scripts/check-frontmatter.mjs plugins
+
+      - name: Install site dependencies
+        run: npm ci --prefix site
+
+      - name: Build catalog
+        run: node scripts/build-catalog.mjs --out site/src/data/catalog.json
+
+      - name: Unit tests
+        run: npm test --prefix site
+
+      - name: Build site
+        run: npm run build --prefix site
+
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: site/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

@@ -1,0 +1,142 @@
+---
+// Page for one artifact: plugin, skill, agent or command (docs/specs/catalog-site.md §7).
+import Base from "../layouts/Base.astro";
+import Card from "./Card.astro";
+import Badges from "./Badges.astro";
+import InstallBlock from "./InstallBlock.astro";
+import {
+  BADGE_INFO,
+  BADGE_ORDER,
+  TYPE_LABEL,
+  blobUrl,
+  commitUrl,
+  componentsOf,
+  formatDate,
+  pluginItem,
+  repo,
+  withBase,
+  type Item,
+} from "../lib/catalog.ts";
+import { renderMarkdown } from "../lib/markdown.ts";
+
+interface Props {
+  item: Item;
+}
+const { item } = Astro.props;
+const isPlugin = item.type === "plugin";
+const plugin = pluginItem(item.plugin);
+const bodyDir = isPlugin ? item.filesBase : item.path.split("/").slice(0, -1).join("/");
+const html = item.body ? await renderMarkdown(item.body, { repo, baseDir: bodyDir }) : "";
+const siblings = componentsOf(item.plugin).filter((c) => c.id !== item.id);
+const checklist = BADGE_ORDER.filter((b) => b in item.badges);
+const groups = (["skill", "agent", "command"] as const)
+  .map((t) => ({ type: t, items: siblings.filter((c) => c.type === t) }))
+  .filter((g) => g.items.length > 0);
+---
+
+<Base title={item.name} description={item.description}>
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <ol>
+      <li><a href={withBase("/")}>Catalog</a></li>
+      {!isPlugin && plugin && <li><a href={withBase(plugin.url)}>{item.plugin}</a></li>}
+      <li aria-current="page">{item.name}</li>
+    </ol>
+  </nav>
+
+  <header class="artifact-head">
+    <span class={`type type-${item.type}`}>{TYPE_LABEL[item.type]}</span>
+    <h1>{item.name}</h1>
+    <div class="meta">
+      {!isPlugin && plugin && <>Part of <a href={withBase(plugin.url)}>{item.plugin}</a></>}
+      {item.version && <>{!isPlugin && " · "}v{item.version}</>}
+      {isPlugin && item.author && <> · by {item.author}</>}
+      {isPlugin && item.homepage && <> · <a href={item.homepage}>Homepage</a></>}
+      {isPlugin && item.repository && item.repository !== `https://github.com/${repo}` && <> · <a href={item.repository}>Repository</a></>}
+    </div>
+    <Badges item={item} />
+  </header>
+
+  <p class="lead">{item.description}</p>
+  {(item.type === "skill" || item.type === "agent") && (
+    <p class="note">Claude decides when to use this from the description above.</p>
+  )}
+
+  <InstallBlock item={item} />
+
+  {html && (
+    <section aria-labelledby="body-heading">
+      <h2 id="body-heading">{isPlugin ? "README" : "Instructions"}</h2>
+      <div class="markdown" set:html={html} />
+    </section>
+  )}
+
+  {isPlugin && (
+    <section aria-labelledby="components-heading">
+      <h2 id="components-heading">Components</h2>
+      {groups.length === 0 && (item.hooks?.length ?? 0) === 0 && (item.mcpServers?.length ?? 0) === 0 && (
+        <p class="note">This plugin has no components in the catalog.</p>
+      )}
+      {groups.map((g) => (
+        <>
+          <h3>{TYPE_LABEL[g.type]}s</h3>
+          <ul class="cards">{g.items.map((c) => <Card item={c} />)}</ul>
+        </>
+      ))}
+      {(item.hooks?.length ?? 0) > 0 && (
+        <>
+          <h3>Hooks</h3>
+          <ul class="plain-list">{item.hooks!.map((h) => <li><code>{h}</code></li>)}</ul>
+        </>
+      )}
+      {(item.mcpServers?.length ?? 0) > 0 && (
+        <>
+          <h3>MCP servers</h3>
+          <ul class="plain-list">{item.mcpServers!.map((s) => <li><code>{s}</code></li>)}</ul>
+        </>
+      )}
+    </section>
+  )}
+
+  {item.type === "skill" && item.files && (
+    <section aria-labelledby="files-heading">
+      <h2 id="files-heading">Files</h2>
+      <ul class="files">
+        {item.files.map((f) => <li><a href={blobUrl(`${item.filesBase}/${f}`)}><code>{f}</code></a></li>)}
+      </ul>
+    </section>
+  )}
+
+  <section aria-labelledby="quality-heading">
+    <h2 id="quality-heading">Quality</h2>
+    <ul class="checklist">
+      {checklist.map((b) => (
+        <li>
+          <span class={item.badges[b] ? "yes" : "no"} aria-hidden="true">{item.badges[b] ? "✓" : "✗"}</span>
+          <span title={BADGE_INFO[b].tip}>
+            {BADGE_INFO[b].label}<span class="sr-only">{item.badges[b] ? ": earned" : ": missing"}</span>
+          </span>
+          <span>{item.badgeNotes[b]}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  {!isPlugin && siblings.length > 0 && (
+    <section aria-labelledby="also-heading">
+      <h2 id="also-heading">Also in {item.plugin}</h2>
+      <ul class="cards">{siblings.map((c) => <Card item={c} />)}</ul>
+    </section>
+  )}
+
+  <footer class="artifact-foot">
+    {item.updatedAt && item.updatedCommit ? (
+      <span>
+        Last updated {formatDate(item.updatedAt)} in{" "}
+        <a href={commitUrl(item.updatedCommit)}><code>{item.updatedCommit.slice(0, 7)}</code></a>
+      </span>
+    ) : (
+      <span>Not committed yet</span>
+    )}
+    <a href={item.sourceUrl}>View source on GitHub ↗</a>
+  </footer>
+</Base>
