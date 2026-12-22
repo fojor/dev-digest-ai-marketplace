@@ -1,0 +1,45 @@
+{
+  "name": "sdd-engineering",
+  "version": "1.0.0",
+  "description": "Spec Driven Development workflow: spec-creator, implementation-planner, implementer and plan-verifier agents, /run-plan to execute an approved plan and /workflow-retro to learn from the run",
+  "author": {
+    "name": "Dev Digest"
+  },
+  "repository": "https://github.com/fojor/dev-digest-ai-marketplace",
+  "keywords": [
+    "sdd",
+    "spec-driven-development",
+    "specs",
+    "planning",
+    "agents",
+    "workflow"
+  ],
+  "dependencies": [
+    {
+      "name": "engineering-paved-path",
+      "version": "^1.0.0"
+    },
+    {
+      "name": "research-tools",
+      "version": "^1.0.0"
+    },
+    {
+      "name": "architecture-review",
+      "version": "^1.0.0"
+    }
+  ],
+  "userConfig": {
+    "features_dir": {
+      "type": "string",
+      "title": "Features folder",
+      "description": "Repository-relative folder that holds one sub-folder per feature (<slug>/spec.md, plan.md, run.md, retro.md). Default: docs/features",
+      "default": "docs/features"
+    },
+    "base_branch": {
+      "type": "string",
+      "title": "Base branch",
+      "description": "Branch the feature branch is compared against in reviews and verification. Default: main",
+      "default": "main"
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "description": "Write and Bash scopes of the sdd-engineering agents (spec-creator, implementation-planner, plan-verifier). Each script reads agent_type from the hook input and leaves every other agent and the main session alone.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/write-scope.mjs"],
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/check-bash.mjs"],
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "^mcp__(remote-devices__)?Claude_Browser__(navigate|computer)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/browser-readonly.mjs"],
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
