@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1 (2026-12-22)
+
+**Requires:** engineering-paved-path ^1.0.0 · research-tools ^1.0.0 · architecture-review ^1.0.0
+
+- sdd-engineering: run workflow-retro only on explicit request (0477588)
+
 ## 1.0.0 (2026-12-22)
 
 **Requires:** engineering-paved-path ^1.0.0 · research-tools ^1.0.0 · architecture-review ^1.0.0
