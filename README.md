@@ -8,13 +8,18 @@ A [Claude Code plugin marketplace](https://code.claude.com/docs/en/plugins/creat
 
 | Plugin | What it does |
 | --- | --- |
-| [`digest-tools`](plugins/digest-tools) | Skills for short developer digests of recent repository changes |
+| [`sdd-engineering`](plugins/sdd-engineering) | Spec Driven Development workflow: spec-creator, implementation-planner, implementer and plan-verifier agents, `/run-plan`, `/workflow-retro` |
+| [`engineering-paved-path`](plugins/engineering-paved-path) | Shared engineering skills: React, Next.js, Fastify, Drizzle, PostgreSQL, architecture, testing, TypeScript, Zod, security, Mermaid |
+| [`research-tools`](plugins/research-tools) | Read-only `researcher` agent that answers one question with cited evidence |
+| [`architecture-review`](plugins/architecture-review) | Read-only `architecture-reviewer` agent for layering and import rules |
+
+Installing `sdd-engineering` also installs the other three as dependencies.
 
 ## Install
 
 ```bash
 claude plugin marketplace add fojor/dev-digest-ai-marketplace
-claude plugin install digest-tools@dev-digest
+claude plugin install sdd-engineering@dev-digest
 ```
 
 Inside a session the same works with `/plugin marketplace add …` and `/plugin install …`.
@@ -28,9 +33,9 @@ Run once in the team repository and commit `.claude/settings.json`:
 claude plugin marketplace add fojor/dev-digest-ai-marketplace --scope project
 ```
 
-Then add `"enabledPlugins": { "digest-tools@dev-digest": true }` to the same file.
+Then add `"enabledPlugins": { "sdd-engineering@dev-digest": true }` to the same file.
 `enabledPlugins` does not install anything: each contributor still runs
-`claude plugin install digest-tools@dev-digest --scope project` once, after trusting the folder.
+`claude plugin install sdd-engineering@dev-digest --scope project` once, after trusting the folder.
 
 ### Private repository access
 
@@ -48,7 +53,7 @@ Auto-update is **off** by default for third-party marketplaces. Turn it on in `/
 
 ```bash
 claude plugin marketplace update dev-digest
-claude plugin update digest-tools@dev-digest
+claude plugin update sdd-engineering@dev-digest
 ```
 
 If an update does not show up, remove `~/.claude/plugins/cache/dev-digest` and install again.
@@ -124,8 +129,8 @@ user's cached copy only when the plugin's `version` changes. So:
 On your feature branch, after the plugin changes are committed:
 
 ```bash
-node scripts/release.mjs digest-tools patch --dry-run   # preview version and changelog
-node scripts/release.mjs digest-tools patch --push      # or minor, major, x.y.z
+node scripts/release.mjs research-tools patch --dry-run   # preview version and changelog
+node scripts/release.mjs research-tools patch --push      # or minor, major, x.y.z
 ```
 
 It bumps `version` in `plugin.json`, adds a section to `plugins/<name>/CHANGELOG.md` from the
@@ -134,8 +139,8 @@ commits since the last tag, runs the validators and commits. Open a PR; merging 
 ### Roll back a plugin
 
 ```bash
-node scripts/rollback.mjs digest-tools 0.1.0 --dry-run  # shows the commits being undone
-node scripts/rollback.mjs digest-tools 0.1.0 --push
+node scripts/rollback.mjs research-tools 1.0.0 --dry-run  # shows the commits being undone
+node scripts/rollback.mjs research-tools 1.0.0 --push
 ```
 
 It creates branch `rollback/<plugin>-v<good>` from the latest `main`, restores the plugin

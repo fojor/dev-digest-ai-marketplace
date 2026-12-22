@@ -11,17 +11,6 @@
   },
   "plugins": [
     {
-      "name": "digest-tools",
-      "source": "./plugins/digest-tools",
-      "description": "Skills for producing short developer digests of recent repository changes",
-      "category": "productivity",
-      "tags": [
-        "digest",
-        "git",
-        "changelog"
-      ]
-    },
-    {
       "name": "engineering-paved-path",
       "source": "./plugins/engineering-paved-path",
       "description": "Shared engineering skills: React, Next.js, Fastify, Drizzle, PostgreSQL, onion and frontend architecture, testing, TypeScript, Zod, security and Mermaid diagrams",
