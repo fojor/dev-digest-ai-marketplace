@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { parseArgs, evalArgs, levelVerdict, costWarnings, scaffoldDirs, buildVerdict, formatReport } from '../gate-run.mjs';
+import { parseArgs, evalArgs, levelVerdict, costWarnings, scaffoldDirs, removeScaffold, buildVerdict, formatReport } from '../gate-run.mjs';
 import { makeRepo, write, rm, GIT_ENV } from './helpers.mjs';
 
 const RUN = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'gate-run.mjs');
@@ -117,4 +117,19 @@ test('gate-run process: no behavior change → exit 0; --dry-run prints the comm
     const bad = spawnSync(process.execPath, [RUN, '--levels', 'x'], { cwd: repo, encoding: 'utf8', env: GIT_ENV });
     assert.equal(bad.status, 2);
   } finally { rm(repo); }
+});
+
+test('removeScaffold: deletes a read-only kept dir with a mode-000 sealed/ inside', () => {
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), 'e-'));
+  fs.mkdirSync(path.join(d, 'sealed', 'home'), { recursive: true });
+  fs.writeFileSync(path.join(d, 'sealed', 'home', 'f'), 'x');
+  fs.mkdirSync(path.join(d, 'out'));
+  fs.writeFileSync(path.join(d, 'out', 'trace.jsonl'), '{}');
+  fs.chmodSync(path.join(d, 'sealed', 'home'), 0o500);
+  fs.chmodSync(path.join(d, 'sealed'), 0o000);
+  fs.chmodSync(path.join(d, 'out'), 0o500);
+  fs.chmodSync(d, 0o500);
+  assert.throws(() => fs.rmSync(d, { recursive: true, force: true }));
+  removeScaffold(d);
+  assert.equal(fs.existsSync(d), false);
 });

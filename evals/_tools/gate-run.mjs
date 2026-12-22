@@ -107,6 +107,22 @@ export function scaffoldDirs(result) {
   return [...dirs];
 }
 
+/**
+ * Delete a kept scaffold dir. `--keep-temp` leaves it read-only with a mode-000 `sealed/` inside,
+ * so directories get u+rwx back before the recursive delete.
+ */
+export function removeScaffold(dir) {
+  const open = (p) => {
+    let st;
+    try { st = fs.lstatSync(p); } catch { return; }
+    if (!st.isDirectory()) return;
+    fs.chmodSync(p, 0o700);
+    for (const e of fs.readdirSync(p)) open(path.join(p, e));
+  };
+  open(dir);
+  fs.rmSync(dir, { recursive: true, force: true });
+}
+
 export function buildVerdict({ state, levels, previous, baseline, claudeVersion, now = new Date() }) {
   const merged = { ...(previous?.hash === state.hash ? previous.levels : {}), ...levels };
   const perCase = {};
@@ -185,7 +201,9 @@ function runLevel(level, { repo, dir, o }) {
     pass: c.passRate === 1 && !c.errors.length, passRate: c.passRate, runs: c.runs, medCost: c.medCost, medLatency: c.medLatency,
   }]));
   if (!o.keepTraces) {
-    for (const d of scaffoldDirs(result)) fs.rmSync(d, { recursive: true, force: true });
+    for (const d of scaffoldDirs(result)) {
+      try { removeScaffold(d); } catch (e) { console.warn(`warning: could not delete ${d} (${e.message})`); }
+    }
   }
   return { ...lv, cases, costUsd: result.costUsd ?? null, evalExit: r.status, resultFile: path.relative(repo, jsonFile), date: new Date().toISOString() };
 }
