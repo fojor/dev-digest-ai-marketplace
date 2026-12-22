@@ -168,7 +168,7 @@ export function evaluateGate({ kind, cwd }, deps = {}) {
   if (s.dirty.length) {
     return {
       allow: false,
-      reason: `eval gate: ${action} is blocked — behavior files have uncommitted changes, so what would be pushed is not what an eval verdict covers:\n${list(s.dirty)}\nCommit (or stash) them, then retry.`,
+      reason: `eval gate: ${action} is blocked — behavior files have uncommitted changes, so what would be pushed is not what an eval verdict covers:\n${list(s.dirty)}\nCommit (or stash) them, then retry. The change needs a PASS verdict for: ${s.levels.join(', ')}${checkVerdict(getVerdict(repo, s.hash), s.levels).ok ? ' (it has one for the current files, and committing keeps it)' : ` — run \`${runCommand(s.levels, s.levels)}\``}.`,
     };
   }
 
