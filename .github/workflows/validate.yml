@@ -40,6 +40,10 @@ jobs:
       - name: Check skill / agent / command frontmatter
         run: node scripts/check-frontmatter.mjs plugins
 
+      # Quoted globs: Node expands them itself (`node --test <dir>/` fails on Node 24).
+      - name: Unit tests of plugin hooks and repository tooling
+        run: node --test 'plugins/*/tests/*.test.mjs' 'evals/_tools/tests/*.test.mjs'
+
       - name: Check hook scripts are executable
         run: |
           bad=$(git ls-files -s 'plugins/**/*.sh' 'plugins/**/*.py' | awk '$1 != "100755" {print $4}')

@@ -101,6 +101,10 @@ CI ([.github/workflows/validate.yml](.github/workflows/validate.yml)) runs the s
 
 Behavior evals for the SDD plugins (real agent runs, not in CI because they cost tokens): [evals/README.md](evals/README.md).
 
+**Eval gate.** In Claude Code, `git push` and `gh pr create` are blocked until a change to plugin agents, skills, hooks,
+scripts, `plugin.json` or `evals/` has a PASS eval verdict. Run `node evals/_tools/gate-run.mjs` (from ~$2) when it asks;
+see [evals/README.md#eval-gate](evals/README.md#eval-gate).
+
 ### Catalog site
 
 The site in `site/` is built from the plugins on every push to `main` and deployed to GitHub Pages
