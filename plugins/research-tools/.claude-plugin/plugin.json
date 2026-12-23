@@ -1,6 +1,6 @@
 {
   "name": "research-tools",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Read-only researcher agent that answers one concrete question from the repository or external sources and returns a cited report",
   "author": {
     "name": "Dev Digest"

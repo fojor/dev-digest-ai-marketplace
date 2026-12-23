@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.0 (2026-12-23)
+
+- research-tools: every repo finding ends with a Verify command (17c7263)
+
 ## 1.0.1 (2026-12-22)
 
 - research-tools: add a version footer to researcher reports (a6813c4)
