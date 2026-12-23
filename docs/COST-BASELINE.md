@@ -79,6 +79,23 @@ four skills, so their prompts were ~5k tokens shorter.
 | sdd-components-load | no | 3/3 → 3/3 | $0.063 → $0.063 | 0% | 3s → 4s | +1s | 23.3k → 23.3k | 0% |
 | **Whole set** | | **21/21 → 21/21** | **$2.23 → $2.25** | **+1%** | **427s → 426s** | **0%** | | |
 
+## Cost per successful workflow
+
+One SDD workflow = spec-creator → implementation-planner → `/run-plan` (implementer, architecture-reviewer,
+plan-verifier), each on the eval fixture. **Cost per successful workflow** = Σ over the three stages of
+(median cost ÷ pass rate). A failed run is paid but produces nothing, so a lower pass rate raises it.
+
+| Stage (eval case) | Before (`75a1f6c`) | After (`2a680a6`) |
+|---|---|---|
+| spec-creator (`sdd-spec-creator`) | $0.642 (3/3) | $0.622 (3/3) |
+| implementation-planner (`sdd-planner-reads-spec`) | $0.416 (3/3) | $0.463 (3/3) |
+| `/run-plan` (`sdd-run-plan`) | $0.595 (3/3) | $0.605 (3/3) |
+| **Cost per successful workflow** | **$1.65** | **$1.69 (+2%)** |
+| Latency (sum of medians) | 334 s | 327 s |
+| Quality gate | 21/21 | 21/21 |
+
+`/run-plan` alone: $0.595 → $0.605 per successful run. The +2% is inside run-to-run noise (see below).
+
 ## Verdict: within noise — no saving claimed
 
 - **Quality gate: green.** 21/21 in both series. No new false negatives: plan-verifier still catches the
