@@ -40,6 +40,11 @@ Then add `"enabledPlugins": { "sdd-engineering@dev-digest": true }` to the same 
 `enabledPlugins` does not install anything: each contributor still runs
 `claude plugin install sdd-engineering@dev-digest --scope project` once, after trusting the folder.
 
+**Headless runs (`claude -p`, CI).** Agents read their skills' reference files from the plugin cache
+(`~/.claude/plugins/cache/<marketplace>/…`), which is outside the project. An interactive session asks once; a headless
+run has no one to ask and the read is denied, so the agent works without its references. Give the cache to headless
+runs: `claude -p "…" --add-dir ~/.claude/plugins/cache`.
+
 ### Private repository access
 
 Claude Code has no token of its own and runs git non-interactively. Use either:
