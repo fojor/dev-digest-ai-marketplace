@@ -1,0 +1,10 @@
+# Owners review and approve changes to what they own (see SECURITY.md and README "Plugins").
+# One owner per plugin; replace with a team handle when a team takes a plugin over.
+
+*                                  @fojor
+/plugins/sdd-engineering/          @fojor
+/plugins/engineering-paved-path/   @fojor
+/plugins/research-tools/           @fojor
+/plugins/architecture-review/      @fojor
+/evals/                            @fojor
+/.github/                          @fojor

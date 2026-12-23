@@ -6,12 +6,15 @@ A [Claude Code plugin marketplace](https://code.claude.com/docs/en/plugins/creat
 
 ## Plugins
 
-| Plugin | What it does |
-| --- | --- |
-| [`sdd-engineering`](plugins/sdd-engineering) | Spec Driven Development workflow: spec-creator, implementation-planner, implementer and plan-verifier agents, `/run-plan`, `/workflow-retro` |
-| [`engineering-paved-path`](plugins/engineering-paved-path) | Shared engineering skills: React, Next.js, Fastify, Drizzle, PostgreSQL, architecture, testing, TypeScript, Zod, security, Mermaid |
-| [`research-tools`](plugins/research-tools) | Read-only `researcher` agent that answers one question with cited evidence |
-| [`architecture-review`](plugins/architecture-review) | Read-only `architecture-reviewer` agent for layering and import rules |
+| Plugin | What it does | Boundary | Depends on | Owner |
+| --- | --- | --- | --- | --- |
+| [`sdd-engineering`](plugins/sdd-engineering) | Spec Driven Development workflow: spec-creator, implementation-planner, implementer and plan-verifier agents, `/run-plan`, `/workflow-retro` | the SDD process: specs, plans, runs, verification; writes only under `features_dir` except the implementer | the three below | @fojor |
+| [`engineering-paved-path`](plugins/engineering-paved-path) | Shared engineering skills: React, Next.js, Fastify, Drizzle, PostgreSQL, architecture, testing, TypeScript, Zod, security, Mermaid | knowledge only: skills, no agents or hooks | — | @fojor |
+| [`research-tools`](plugins/research-tools) | Read-only `researcher` agent that answers one question with cited evidence | read-only; no hooks | — | @fojor |
+| [`architecture-review`](plugins/architecture-review) | Read-only `architecture-reviewer` agent for layering and import rules | read-only, enforced by its Bash hook; no project-specific paths | `engineering-paved-path` | @fojor |
+
+Versions and changes: each plugin's `plugin.json` and `CHANGELOG.md`, or the [catalog](https://fojor.github.io/dev-digest-ai-marketplace/).
+Owners review every change to their plugin ([CODEOWNERS](.github/CODEOWNERS)); security reports: [SECURITY.md](SECURITY.md).
 
 Installing `sdd-engineering` also installs the other three as dependencies.
 
