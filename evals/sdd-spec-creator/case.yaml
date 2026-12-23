@@ -1,0 +1,16 @@
+schema_version: "1.1"
+name: sdd-spec-creator
+tags: [sdd, agent]
+plugins: ["../../plugins/sdd-engineering", "../../plugins/engineering-paved-path", "../../plugins/research-tools", "../../plugins/architecture-review"]
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 12
+  timeout_seconds: 900
+  allowed_tools: [Agent, Read, Glob, Grep, Write, Edit, Bash]
+  prompt: |
+    Use the spec-creator agent to write the requirements spec for this feature, slug note-pins:
+    "Users of the notes library can pin notes so that pinned notes come first in the list."
+    I am not available to answer questions in this session: tell the agent to write a draft spec now, record every
+    question it would ask me under Open questions, and list those questions in its report. Then show me the
+    agent's questions, and finally print the full content of docs/features/note-pins/spec.md verbatim.

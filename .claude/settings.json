@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PROJECT_DIR}\"/evals/_tools/eval-gate.mjs",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

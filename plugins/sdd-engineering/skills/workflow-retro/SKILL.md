@@ -3,6 +3,7 @@ name: workflow-retro
 description: Retrospective of a finished multi-agent run (SDD — spec-creator → implementation-planner → /run-plan — or any session that started subagents) that ends in ready-to-apply changes, not only analysis. Scripts read the Claude Code transcripts and measure tokens per agent and role, order and parallelism, context growth, normalized cost (tokens per AC, fix share, first pass), prompt versions, model fit, skill cost, hook denials replayed through today's hooks and code written through Bash; collect escapes (what CI, PR reviewers or the orchestrator found after the run); and generate proposals as structured edits with patch previews. You add judgement-based proposals, write <features_dir>/<slug>/retro.md, apply what the user picks and append the run to <features_dir>/retros.md.
 when_to_use: After /run-plan or any multi-agent workflow finished. Triggers - "/workflow-retro", "retro of the run", "how did the workflow go", "how many tokens did the agents spend", "analyse the agents' run", "improve the agents after this run", "ретро воркфлоу", "як пройшов запуск агентів", "скільки токенів витратили агенти", "проаналізуй роботу агентів", "що покращити в агентах".
 argument-hint: "[<slug>] [--session <id> ...] [--since <ISO>] [--until <ISO>]"
+disable-model-invocation: true
 ---
 
 # workflow-retro
