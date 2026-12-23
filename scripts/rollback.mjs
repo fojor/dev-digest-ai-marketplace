@@ -11,7 +11,7 @@
 // the normal update path. History stays linear and nothing needs a force-push.
 import {
   assertCleanTree, assertPlugin, bumpSemver, commit, compareSemver, fail, git, latestTag,
-  mainRef, mainVersion, manifestPath, parseArgs, pluginDir, prependChangelog, readJson, tagFor,
+  mainRef, mainVersion, manifestPath, parseArgs, pluginDir, prependChangelog, readJson, stampVersion, tagFor,
   tryGit, gitOk, validate, writeJson,
 } from "./lib.mjs";
 
@@ -60,6 +60,7 @@ if (gitOk("cat-file", "-e", `${main}:${pluginDir(name)}/CHANGELOG.md`)) {
 const manifest = readJson(manifestPath(name));
 manifest.version = next;
 writeJson(manifestPath(name), manifest);
+stampVersion(name, next);
 prependChangelog(name, next, [`Rolled back to the contents of v${good}`]);
 
 try {

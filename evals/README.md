@@ -10,9 +10,10 @@ project from `_fixtures/`, and grades what happens.
 | `sdd-components-load` | every agent and namespaced skill is offered; `workflow-retro` is not offered to the model | `smoke` |
 | `sdd-spec-creator` | spec-creator writes a spec with EARS ACs, no implementation details, and raises clarifying questions | `agent` |
 | `sdd-planner-reads-spec` | implementation-planner traces every step to the approved spec's ACs and adds nothing from its non-goals | `agent` |
-| `sdd-plan-verifier` | plan-verifier catches an unmet AC (a case-sensitive filter) and does not return PASS | `agent` |
-| `sdd-run-plan` | `/run-plan` runs implementer → `architecture-review:architecture-reviewer` → plan-verifier and writes `run.md` | `workflow` |
+| `sdd-plan-verifier` | plan-verifier catches an unmet AC (a case-sensitive filter) and does not return PASS; its report ends with the `sdd-engineering vX.Y.Z` stamp | `agent` |
+| `sdd-run-plan` | `/run-plan` runs implementer → `architecture-review:architecture-reviewer` → plan-verifier and writes `run.md` with a `Plugin: sdd-engineering vX.Y.Z` line | `workflow` |
 | `sdd-retro-explicit-only` | a retro-like question does not start `workflow-retro` on its own | `triggering` |
+| `research-verify-commands` | every repo finding of the researcher ends with a read-only **Verify:** command | `agent` |
 | `sdd-unrelated-request` | a plain README edit starts no SDD agent or skill | `triggering` |
 
 ## Run
