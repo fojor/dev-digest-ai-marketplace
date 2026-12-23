@@ -1,12 +1,12 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
-  "name": "dev-digest",
-  "description": "Dev Digest AI plugins for Claude Code",
+  "name": "dev-digest-stable",
+  "description": "Dev Digest AI plugins for Claude Code — stable channel",
   "owner": {
     "name": "Dev Digest"
   },
   "metadata": {
-    "description": "Dev Digest AI plugins for Claude Code",
+    "description": "Dev Digest AI plugins for Claude Code — stable channel",
     "pluginRoot": "./plugins"
   },
   "plugins": [

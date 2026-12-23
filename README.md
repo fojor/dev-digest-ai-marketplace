@@ -1,5 +1,10 @@
 # Dev Digest AI marketplace
 
+> **Stable channel.** This is the `stable` branch: the catalog is named **`dev-digest-stable`** and holds the
+> versions promoted to stable (today `research-tools` 1.0.0; the others as on `main`). Add it with
+> `claude plugin marketplace add fojor/dev-digest-ai-marketplace#stable` and install as
+> `<plugin>@dev-digest-stable`. See [Release channels](https://github.com/fojor/dev-digest-ai-marketplace#release-channels).
+
 A [Claude Code plugin marketplace](https://code.claude.com/docs/en/plugins/create-marketplace) named **`dev-digest`**.
 
 **Browse and search the catalog:** https://fojor.github.io/dev-digest-ai-marketplace/

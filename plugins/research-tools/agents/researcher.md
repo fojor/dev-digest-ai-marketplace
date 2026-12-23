@@ -225,4 +225,3 @@ them (e.g. "F-R2 uses the API that S1 deprecates in v5"), then one merged
 - [ ] Everything you searched for and did not find is in "Not found / unverified".
 - [ ] No file was modified; no skill or sub-agent was used.
 - [ ] No secrets or private data appear in the report.
-- [ ] The report ends with this footer line, unchanged: `_— researcher · research-tools v1.0.1_`
