@@ -1,6 +1,6 @@
 // Shared helpers for the release, rollback and CI scripts. Node only, no dependencies.
 import { execFileSync } from "node:child_process";
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 export const MARKETPLACE_FILE = ".claude-plugin/marketplace.json";
@@ -106,6 +106,28 @@ export function validate(name) {
   run("claude", ["plugin", "validate", ".", "--strict"]);
   run("claude", ["plugin", "validate", pluginDir(name), "--strict"]);
   run("node", ["scripts/check-frontmatter.mjs", "plugins"]);
+}
+
+/**
+ * Rewrites the version stamps "<name> v<x.y.z>" in the plugin's Markdown (agents, skills, commands) to `version`,
+ * so a report or run log names the release that produced it. README and CHANGELOG are history: left as they are.
+ * Returns the files changed.
+ */
+export function stampVersion(name, version) {
+  const re = new RegExp(`\\b${name} v\\d+\\.\\d+\\.\\d+(?![.\\d])`, "g");
+  const changed = [];
+  const walk = (dir) => {
+    for (const e of readdirSync(dir, { withFileTypes: true })) {
+      const p = join(dir, e.name);
+      if (e.isDirectory()) { if (!["tests", "node_modules"].includes(e.name)) walk(p); continue; }
+      if (!e.name.endsWith(".md") || ["README.md", "CHANGELOG.md"].includes(e.name)) continue;
+      const text = readFileSync(p, "utf8");
+      const next = text.replace(re, `${name} v${version}`);
+      if (next !== text) { writeFileSync(p, next); changed.push(p); }
+    }
+  };
+  walk(pluginDir(name));
+  return changed;
 }
 
 /** Prepends a section to plugins/<name>/CHANGELOG.md. */

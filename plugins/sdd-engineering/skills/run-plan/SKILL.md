@@ -192,11 +192,14 @@ it may not run costs a denied turn.
 ## Run log — `<features_dir>/<slug>/run.md`
 
 You are the only writer. Short lines, IDs and verdicts — never a pasted report. Committed with the feature.
+The `Plugin:` line records which release ran the workflow: copy it unchanged. A run resumed by another release
+adds its own `Plugin:` line under the first one.
 
 ```markdown
 # <Feature> — implementation run
 
 Plan: <features_dir>/<slug>/plan.md · Spec: <features_dir>/<slug>/spec.md · Branch: <branch> · Mode: single-agent | multi-agent · Started: <YYYY-MM-DD>
+Plugin: sdd-engineering v1.1.0
 
 ## Stages
 | Stage | Status | Rounds | Result |

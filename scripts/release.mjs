@@ -7,7 +7,7 @@
 //   node scripts/release.mjs <plugin> <patch|minor|major|x.y.z> [--push] [--dry-run] [--allow-main]
 import {
   assertCleanTree, assertFeatureBranch, assertPlugin, bumpSemver, commit, compareSemver, fail,
-  git, latestTag, mainVersion, manifestPath, parseArgs, pluginDir, prependChangelog, readJson,
+  git, latestTag, mainVersion, manifestPath, parseArgs, pluginDir, prependChangelog, readJson, stampVersion,
   validate, writeJson,
 } from "./lib.mjs";
 
@@ -44,6 +44,7 @@ if (flags.has("--dry-run")) {
 const snapshot = git("rev-parse", "HEAD");
 manifest.version = next;
 writeJson(manifestPath(name), manifest);
+stampVersion(name, next);
 prependChangelog(name, next, lines);
 
 try {
