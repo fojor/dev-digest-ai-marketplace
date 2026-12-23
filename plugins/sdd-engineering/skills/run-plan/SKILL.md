@@ -199,7 +199,7 @@ adds its own `Plugin:` line under the first one.
 # <Feature> — implementation run
 
 Plan: <features_dir>/<slug>/plan.md · Spec: <features_dir>/<slug>/spec.md · Branch: <branch> · Mode: single-agent | multi-agent · Started: <YYYY-MM-DD>
-Plugin: sdd-engineering v1.0.1
+Plugin: sdd-engineering v1.1.0
 
 ## Stages
 | Stage | Status | Rounds | Result |

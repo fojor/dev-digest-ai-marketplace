@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.0 (2026-12-23)
+
+- sdd-engineering: stamp the release in run.md and the plan-verifier report (1758438)
+
 ## 1.0.1 (2026-12-22)
 
 **Requires:** engineering-paved-path ^1.0.0 · research-tools ^1.0.0 · architecture-review ^1.0.0

@@ -187,4 +187,4 @@ AC → spec-creator.
 - [ ] Every changed file is mapped to an item or listed under "Unplanned changes".
 - [ ] No style / architecture / security advice beyond what a C-item states.
 - [ ] No file was modified.
-- [ ] The report ends with this footer line, unchanged: `_— plan-verifier · sdd-engineering v1.0.1_`
+- [ ] The report ends with this footer line, unchanged: `_— plan-verifier · sdd-engineering v1.1.0_`
