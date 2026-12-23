@@ -150,8 +150,10 @@ git rm -rq plugins/research-tools && git checkout research-tools--v1.1.0 -- plug
 ```
 
 Before merging, run the smoke evals on the branch: `claude plugin eval . --tag smoke --tag triggering --runs 3 --scaffold --trust-plugin --ablation none --model sonnet`.
-Dependency ranges (`^1.0.0`) resolve against `<plugin>--v<version>` tags of this repository, so check with
-`claude plugin list` which version a dependency really got.
+**Limitation:** the stable catalog pins plugins you install directly. A **dependency** is resolved against the
+`<plugin>--v<version>` tags of this repository and takes the highest tag in its range. For example,
+`sdd-engineering@dev-digest-stable` pulls `research-tools` 1.0.1 (and 1.1.0 once tagged), not stable's 1.0.0.
+Check what a dependency really got with `claude plugin list`.
 
 Pinning a whole catalog to any other branch or tag works the same way (`…marketplace add fojor/dev-digest-ai-marketplace#<ref>`);
 plugin tags have the form `<plugin>--v<version>`.
