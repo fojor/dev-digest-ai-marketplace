@@ -26,7 +26,7 @@ claude plugin install sdd-engineering@dev-digest
 ```
 
 Inside a session the same works with `/plugin marketplace add …` and `/plugin install …`.
-To pin a branch or tag: `claude plugin marketplace add fojor/dev-digest-ai-marketplace#v1.0.0`.
+For the stable channel, or to pin a ref, see [Release channels](#release-channels).
 
 ### For a whole team repository
 
@@ -132,6 +132,29 @@ user's cached copy only when the plugin's `version` changes. So:
 - **Tags are created by CI** after the merge ([tag-releases.yml](.github/workflows/tag-releases.yml)):
   `<plugin>--v<version>`, the format Claude Code resolves plugin dependency ranges against.
   They mark what each release contained, which is what rollbacks restore.
+
+### Release channels
+
+| Channel | Add | Install as | What it holds |
+| --- | --- | --- | --- |
+| latest | `claude plugin marketplace add fojor/dev-digest-ai-marketplace` | `<plugin>@dev-digest` | `main`: every release as soon as it merges |
+| stable | `claude plugin marketplace add fojor/dev-digest-ai-marketplace#stable` | `<plugin>@dev-digest-stable` | the `stable` branch: only versions promoted after they proved themselves on latest |
+
+The two catalogs have different names (`dev-digest`, `dev-digest-stable`), so a user can add both. The `stable` branch is
+`main` with some plugin folders held at an earlier release tag (today `research-tools` at `research-tools--v1.0.0`).
+Promote a version by updating the plugin's folder on `stable` from its tag, in a PR to `stable`:
+
+```bash
+git checkout stable && git checkout -b promote/research-tools-1.1.0
+git rm -rq plugins/research-tools && git checkout research-tools--v1.1.0 -- plugins/research-tools
+```
+
+Before merging, run the smoke evals on the branch: `claude plugin eval . --tag smoke --tag triggering --runs 3 --scaffold --trust-plugin --ablation none --model sonnet`.
+Dependency ranges (`^1.0.0`) resolve against `<plugin>--v<version>` tags of this repository, so check with
+`claude plugin list` which version a dependency really got.
+
+Pinning a whole catalog to any other branch or tag works the same way (`…marketplace add fojor/dev-digest-ai-marketplace#<ref>`);
+plugin tags have the form `<plugin>--v<version>`.
 
 ### Release a plugin
 
