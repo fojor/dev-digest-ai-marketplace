@@ -6,12 +6,15 @@ A [Claude Code plugin marketplace](https://code.claude.com/docs/en/plugins/creat
 
 ## Plugins
 
-| Plugin | What it does |
-| --- | --- |
-| [`sdd-engineering`](plugins/sdd-engineering) | Spec Driven Development workflow: spec-creator, implementation-planner, implementer and plan-verifier agents, `/run-plan`, `/workflow-retro` |
-| [`engineering-paved-path`](plugins/engineering-paved-path) | Shared engineering skills: React, Next.js, Fastify, Drizzle, PostgreSQL, architecture, testing, TypeScript, Zod, security, Mermaid |
-| [`research-tools`](plugins/research-tools) | Read-only `researcher` agent that answers one question with cited evidence |
-| [`architecture-review`](plugins/architecture-review) | Read-only `architecture-reviewer` agent for layering and import rules |
+| Plugin | What it does | Boundary | Depends on | Owner |
+| --- | --- | --- | --- | --- |
+| [`sdd-engineering`](plugins/sdd-engineering) | Spec Driven Development workflow: spec-creator, implementation-planner, implementer and plan-verifier agents, `/run-plan`, `/workflow-retro` | the SDD process: specs, plans, runs, verification; writes only under `features_dir` except the implementer | the three below | @fojor |
+| [`engineering-paved-path`](plugins/engineering-paved-path) | Shared engineering skills: React, Next.js, Fastify, Drizzle, PostgreSQL, architecture, testing, TypeScript, Zod, security, Mermaid | knowledge only: skills, no agents or hooks | — | @fojor |
+| [`research-tools`](plugins/research-tools) | Read-only `researcher` agent that answers one question with cited evidence | read-only; no hooks | — | @fojor |
+| [`architecture-review`](plugins/architecture-review) | Read-only `architecture-reviewer` agent for layering and import rules | read-only, enforced by its Bash hook; no project-specific paths | `engineering-paved-path` | @fojor |
+
+Versions and changes: each plugin's `plugin.json` and `CHANGELOG.md`, or the [catalog](https://fojor.github.io/dev-digest-ai-marketplace/).
+Owners review every change to their plugin ([CODEOWNERS](.github/CODEOWNERS)); security reports: [SECURITY.md](SECURITY.md).
 
 Installing `sdd-engineering` also installs the other three as dependencies.
 
@@ -23,7 +26,7 @@ claude plugin install sdd-engineering@dev-digest
 ```
 
 Inside a session the same works with `/plugin marketplace add …` and `/plugin install …`.
-To pin a branch or tag: `claude plugin marketplace add fojor/dev-digest-ai-marketplace#v1.0.0`.
+For the stable channel, or to pin a ref, see [Release channels](#release-channels).
 
 ### For a whole team repository
 
@@ -129,6 +132,31 @@ user's cached copy only when the plugin's `version` changes. So:
 - **Tags are created by CI** after the merge ([tag-releases.yml](.github/workflows/tag-releases.yml)):
   `<plugin>--v<version>`, the format Claude Code resolves plugin dependency ranges against.
   They mark what each release contained, which is what rollbacks restore.
+
+### Release channels
+
+| Channel | Add | Install as | What it holds |
+| --- | --- | --- | --- |
+| latest | `claude plugin marketplace add fojor/dev-digest-ai-marketplace` | `<plugin>@dev-digest` | `main`: every release as soon as it merges |
+| stable | `claude plugin marketplace add fojor/dev-digest-ai-marketplace#stable` | `<plugin>@dev-digest-stable` | the `stable` branch: only versions promoted after they proved themselves on latest |
+
+The two catalogs have different names (`dev-digest`, `dev-digest-stable`), so a user can add both. The `stable` branch is
+`main` with some plugin folders held at an earlier release tag (today `research-tools` at `research-tools--v1.0.0`).
+Promote a version by updating the plugin's folder on `stable` from its tag, in a PR to `stable`:
+
+```bash
+git checkout stable && git checkout -b promote/research-tools-1.1.0
+git rm -rq plugins/research-tools && git checkout research-tools--v1.1.0 -- plugins/research-tools
+```
+
+Before merging, run the smoke evals on the branch: `claude plugin eval . --tag smoke --tag triggering --runs 3 --scaffold --trust-plugin --ablation none --model sonnet`.
+**Limitation:** the stable catalog pins plugins you install directly. A **dependency** is resolved against the
+`<plugin>--v<version>` tags of this repository and takes the highest tag in its range. For example,
+`sdd-engineering@dev-digest-stable` pulls `research-tools` 1.0.1 (and 1.1.0 once tagged), not stable's 1.0.0.
+Check what a dependency really got with `claude plugin list`.
+
+Pinning a whole catalog to any other branch or tag works the same way (`…marketplace add fojor/dev-digest-ai-marketplace#<ref>`);
+plugin tags have the form `<plugin>--v<version>`.
 
 ### Release a plugin
 

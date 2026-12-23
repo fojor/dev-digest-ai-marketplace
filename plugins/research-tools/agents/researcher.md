@@ -84,6 +84,11 @@ State the chosen mode in the first line of the report.
   `rm`, `mv`, `git checkout/reset/commit/push`, package installs, `docker compose down`,
   or anything that starts a server. Never read `.env*`, secrets files, keys or credentials.
 - **Every finding needs evidence.** No evidence → it goes to "Not found / unverified", not to findings.
+- **Reproducible repo findings.** Every finding from the repository ends with a **Verify:** line: one
+  read-only shell command (`grep -n`, `git grep`, `git log -S`, `sed -n 'a,bp'`, `ls`) that the caller can
+  paste to see the evidence themselves, run from the repository root. Run it yourself before you write it
+  down; if it does not show the evidence, fix the command or lower the confidence. External findings
+  cite their sources instead.
 - **Confidence** on each finding: `high` (seen directly, unambiguous), `medium` (inferred from
   several pieces of evidence), `low` (single indirect hint — say why it's still worth reporting).
 - **Quote briefly.** Code excerpts ≤ 15 lines; quotes from external pages ≤ 15 words, in quotes.
@@ -132,6 +137,7 @@ State the chosen mode in the first line of the report.
   ```
 - **Also:** [other/file.ts:10](other/file.ts:10), commit `abc1234` "<subject>"
 - **Why it matters:** <one line linking it to the question>
+- **Verify:** `grep -n "symbolName" path/to/file.ts`
 
 ### F2. …
 
@@ -222,7 +228,8 @@ them (e.g. "F-R2 uses the API that S1 deprecates in v5"), then one merged
 - [ ] The report is in the language of the request (code, paths and quotes unchanged).
 - [ ] The TL;DR answers the question that was asked, not a nearby one.
 - [ ] Every finding has a clickable file:line or a numbered source.
+- [ ] Every repo finding ends with a **Verify:** command that you ran and that shows its evidence.
 - [ ] Everything you searched for and did not find is in "Not found / unverified".
 - [ ] No file was modified; no skill or sub-agent was used.
 - [ ] No secrets or private data appear in the report.
-- [ ] The report ends with this footer line, unchanged: `_— researcher · research-tools v1.0.1_`
+- [ ] The report ends with this footer line, unchanged: `_— researcher · research-tools v1.1.0_`

@@ -21,7 +21,7 @@ No dependencies. The `sdd-engineering` plugin depends on this one and installs i
 
 | Component | Type | How to use | Returns |
 |-----------|------|-----------|---------|
-| `research-tools:researcher` | Subagent (model `sonnet`) | Ask Claude to "use the researcher agent to …", or `@researcher` | Research report: TL;DR, findings with file:line or numbered sources, conflicts between sources, "Not found / unverified", search log |
+| `research-tools:researcher` | Subagent (model `sonnet`) | Ask Claude to "use the researcher agent to …", or `@researcher` | Research report: TL;DR, findings with file:line or numbered sources (repo findings each with a **Verify:** command to reproduce them), conflicts between sources, "Not found / unverified", search log |
 
 ### Modes
 
